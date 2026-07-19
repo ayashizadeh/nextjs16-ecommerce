@@ -1,5 +1,8 @@
+import AddToCartButton from "@/app/components/product/AddToCartButton";
+import ProductCard from "@/app/components/product/ProductCard";
 import { products } from "@/data/products";
 import Image from "next/image";
+import Link from "next/link";
 
 type Props = {
   params: Promise<{
@@ -22,19 +25,46 @@ export default async function ProductPage({ params }: Props) {
     );
   }
 
+  const relatedProducts = products.filter(
+    (item) =>
+      item.category === product.category &&
+      item.id !== product.id
+  );
+
   return (
     <main className="container mx-auto px-4 py-10">
+<div className="flex items-center gap-2 text-sm text-gray-500 mb-6">
 
+  <Link href="/">
+    Home
+  </Link>
+
+  <span>/</span>
+
+  <Link href="/products">
+    Products
+  </Link>
+
+  <span>/</span>
+
+  <span className="text-black">
+    {product.name}
+  </span>
+
+</div>
+      {/* Product Detail */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
 
         {/* Product Image */}
         <div className="relative aspect-square overflow-hidden rounded-xl">
+
           <Image
             src={product.image}
             alt={product.name}
             fill
             className="object-cover"
           />
+
         </div>
 
 
@@ -45,9 +75,11 @@ export default async function ProductPage({ params }: Props) {
             {product.name}
           </h1>
 
+
           <p className="text-gray-600">
             {product.description}
           </p>
+
 
           <p className="text-2xl font-bold">
             ${product.price}
@@ -70,13 +102,36 @@ export default async function ProductPage({ params }: Props) {
           </p>
 
 
-          <button className="bg-black text-white py-3 rounded-lg">
-            Add To Cart
-          </button>
+         <AddToCartButton
+  product={product}
+/>
 
         </div>
 
       </div>
+
+
+      {/* Related Products */}
+      <section className="mt-16">
+
+        <h2 className="text-2xl font-bold mb-6">
+          Related Products
+        </h2>
+
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          {relatedProducts.map((item) => (
+            <ProductCard
+              key={item.id}
+              product={item}
+            />
+          ))}
+
+        </div>
+
+      </section>
+
 
     </main>
   );

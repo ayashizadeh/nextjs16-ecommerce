@@ -10,3 +10,6 @@ export type Product = {
   category: string;
   stock: number;
 };
+
+
+
