@@ -1,17 +1,14 @@
 "use client";
 
 import { Product } from "@/types/product";
-import { useCart } from "@/app/context/CartContext"; // ← این import
+import { useCartStore } from "@/stores/cartStore";
 
 type Props = {
   product: Product;
 };
 
-export default function AddToCartButton({
-  product,
-}: Props) {
-
-  const { addToCart } = useCart(); // ← اینجا
+export default function AddToCartButton({ product }: Props) {
+  const addToCart = useCartStore((state) => state.addToCart);
 
   function handleClick() {
     addToCart(product);

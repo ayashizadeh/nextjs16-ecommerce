@@ -3,17 +3,21 @@
 ## Overview
 
 ShopZone is a modern online store project built with Next.js.
-The goal is to create a complete e-commerce platform with a clean architecture, reusable components, product management, cart system, and dashboard features.
+
+The goal is to create a complete e-commerce platform with clean architecture, reusable components, product management, cart system, checkout flow, and dashboard features.
 
 ---
 
-## Tech Stack
+# Tech Stack
 
 * Next.js 16 (App Router)
 * React 19
 * TypeScript
 * Tailwind CSS
 * Next/Image
+* Zustand
+* React Hook Form
+* Zod
 * Git / GitHub
 
 ---
@@ -26,23 +30,39 @@ app/
 ├── layout.tsx
 ├── page.tsx
 │
-└── products/
-    └── [slug]/
-        └── page.tsx
-
-
-components/
+├── products/
+│   ├── page.tsx
+│   └── [slug]/
+│       └── page.tsx
 │
-├── layout/
-│   ├── Header.tsx
-│   └── Footer.tsx
+├── cart/
+│   └── page.tsx
 │
-├── home/
-│   └── Hero.tsx
+├── checkout/
+│   └── page.tsx
 │
-└── product/
-    ├── ProductList.tsx
-    └── ProductCard.tsx
+└── components/
+    │
+    ├── layout/
+    │   ├── Navbar.tsx
+    │   └── Footer.tsx
+    │
+    ├── home/
+    │   └── Hero.tsx
+    │
+    ├── product/
+    │   ├── ProductList.tsx
+    │   ├── ProductCard.tsx
+    │   └── AddToCartButton.tsx
+    │
+    ├── cart/
+    │   ├── CartItem.tsx
+    │   └── CartSummary.tsx
+    │
+    └── ui/
+        ├── Input.tsx
+        ├── FormInput.tsx
+        └── FormTextarea.tsx
 
 
 data/
@@ -50,7 +70,16 @@ data/
 
 
 types/
-└── product.ts
+├── product.ts
+└── cart.ts
+
+
+schemas/
+└── checkoutSchema.ts
+
+
+stores/
+└── cartStore.ts
 ```
 
 ---
@@ -59,36 +88,44 @@ types/
 
 ## Layout
 
-* Root layout created
-* Global styles configured
-* Header added
-* Footer added
+✅ Root layout created
+✅ Global styles configured
+✅ Navbar created
+✅ Footer created
+
+---
 
 ## Home Page
 
-* Hero section created
-* Product section added
-* ProductList connected to Home page
+✅ Hero section created
+✅ Product section added
+✅ ProductList connected to Home page
+
+---
 
 ## Product System
 
-* Product type created
-* Product data separated from UI
-* ProductCard component created
-* ProductList uses map() to render products
-* Product images displayed using Next/Image
+✅ Product type created
+✅ Product data separated from UI
+✅ ProductCard component created
+✅ ProductList uses map()
+✅ Product images displayed using Next/Image
+
+---
 
 ## Product Detail Page
 
-* Dynamic route created:
+Dynamic route:
 
 ```
 /products/[slug]
 ```
 
-* Product slug received from URL
-* Product found using slug
-* Product detail page displays:
+Implemented:
+
+* Slug handling
+* Product searching by slug
+* Product detail display:
 
   * Image
   * Name
@@ -97,39 +134,184 @@ types/
   * Category
   * Stock
 
-## Navigation
+---
 
-* ProductCard connected to product detail page using Next.js Link
+# Cart System
+
+## State Management
+
+Initially implemented with React Context.
+
+Refactored to Zustand.
+
+Current store:
+
+```
+stores/cartStore.ts
+```
+
+Features:
+
+✅ Add product to cart
+
+```ts
+addToCart()
+```
+
+✅ Increase quantity
+
+```ts
+increaseQuantity()
+```
+
+✅ Decrease quantity
+
+```ts
+decreaseQuantity()
+```
+
+✅ Remove product
+
+```ts
+removeFromCart()
+```
+
+✅ Local storage persistence
+
+Using:
+
+```ts
+persist()
+```
 
 ---
 
-# Product Type
+# Cart Architecture
 
-Current product model:
+Flow:
+
+```
+Product Page
+
+↓
+
+AddToCartButton
+
+↓
+
+Zustand Store
+
+↓
+
+Cart Page
+
+↓
+
+Cart Summary
+```
+
+---
+
+# Form System
+
+Checkout form implemented with:
+
+* React Hook Form
+* Zod Validation
+
+Structure:
+
+```
+Checkout Page
+
+↓
+
+FormProvider
+
+↓
+
+FormInput / FormTextarea
+
+↓
+
+useFormContext
+
+↓
+
+Zod Schema
+
+↓
+
+Validation Errors
+```
+
+---
+
+# Validation
+
+Schema:
+
+```
+schemas/checkoutSchema.ts
+```
+
+Fields:
 
 ```ts
-export type Product = {
-  id: string;
-  name: string;
-  slug: string;
-  description: string;
-  price: number;
-  image: string;
-  category: string;
-  stock: number;
-};
+firstName
+lastName
+email
+phone
+address
+city
+country
+zipCode
 ```
+
+Validation handled by:
+
+```ts
+zodResolver()
+```
+
+---
+
+# Reusable Components
+
+Created:
+
+## FormInput
+
+Features:
+
+* Label
+* Input
+* Error message
+* React Hook Form connection
+* TypeScript support
+
+---
+
+## FormTextarea
+
+Used for:
+
+* Address
+* Multi-line text fields
 
 ---
 
 # Architecture Decisions
 
-* Keep data separated from UI components
+* Keep data separated from UI
 * Use reusable components
+* Use Server Components whenever possible
+* Use Client Components only when interaction is required
+* Use Zustand for global client state
+* Use React Hook Form for forms
+* Use Zod for validation
 * Avoid unnecessary file movement
 * Keep project structure stable
-* Use Server Components whenever possible
-* Add Client Components only when interaction is needed
 
 ---
 
@@ -137,48 +319,99 @@ export type Product = {
 
 Completed:
 
-✅ Header
+✅ Layout
+✅ Navbar
 ✅ Footer
 ✅ Hero Section
-✅ Product Card Design
-✅ Product List
-✅ Product Data
-✅ Dynamic Product Route
+✅ Product System
 ✅ Product Detail Page
 ✅ Product Navigation
+✅ Cart State Management with Zustand
+✅ Cart Components
+✅ React Hook Form Setup
+✅ Zod Validation Setup
+✅ Reusable Form Components
+
+---
+
+# Current Development
+
+In Progress:
+
+🔄 Complete Checkout Flow
+
+Tasks:
+
+* Connect Checkout with Cart
+* Show order summary
+* Calculate final price
+* Handle empty cart
+* Create Order model
 
 ---
 
 # Next Steps
 
-Planned features:
+## 1. Complete Checkout
 
-1. Improve Product Detail UI
+* Cart summary in checkout
+* Customer information
+* Submit order
 
-   * Better layout
-   * Gallery
-   * Breadcrumb
-   * Related products
+## 2. Order System
 
-2. Cart System
-
-   * Add to cart
-   * Cart state management
-   * Local storage
-
-3. Authentication
-
-4. Dashboard
-
-   * Product management
-   * User management
-
-5. Database integration
+Create:
 
 ```
+types/order.ts
+```
+
+Features:
+
+* Order data
+* Customer information
+* Products
+* Total price
+
+## 3. Authentication
+
+Features:
+
+* Register
+* Login
+* User session
+
+## 4. Dashboard
+
+Features:
+
+* Product management
+* User management
+* Order management
+
+## 5. Database Integration
+
+Planned:
+
+* Prisma
+* PostgreSQL
+* Server Actions
+* API routes
 
 ---
 
-این فایل از این به بعد نقش **نقطه مرجع پروژه** را دارد.  
-جلسه بعد فقط کافی است همین وضعیت را ببینیم و ادامه بدهیم؛ دیگر ساختار یا کارهای انجام‌شده را دوباره حدس نمی‌زنیم.
+# Project Learning Goal
+
+Build a complete production-style e-commerce application while learning:
+
+* Next.js architecture
+* TypeScript patterns
+* State management
+* Form handling
+* Validation
+* Database design
+* Authentication
+* Dashboard development
+
+```
 ```
